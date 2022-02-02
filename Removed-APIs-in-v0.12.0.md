@@ -1,4 +1,4 @@
-The APIs on the left side of the table below are permanently removed in FireFly v0.12.0. All were deprecated as of v0.11.0 or earlier. If any of these APIs were in use, this right side of the table provides pointers on migrating to the newer versions of these APIs.
+The APIs on the left side of the table below are permanently removed in FireFly [v0.12.0](https://github.com/hyperledger/firefly/releases/tag/v0.12.0). All were deprecated as of [v0.11.0](https://github.com/hyperledger/firefly/releases/tag/v0.11.0) or earlier. If any of these APIs were in use, the right side of the table provides pointers on migrating to the newer versions of these APIs.
 
 | If you were using... | You should switch to using... |
 | --- | --- |
