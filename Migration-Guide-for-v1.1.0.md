@@ -14,9 +14,47 @@ All items in FireFly's YAML config that were _deprecated_ at any time in the v1.
 
 **Record all namespaces in the config file**
 
+_Will not affect applications that exclusively use the default namespace._
+
 FireFly v1.0 allowed for the dynamic creation of new namespaces by broadcasting a namespace definition to all nodes. This functionality is _removed_ in v1.1.0. If your network relies on any namespaces that were created via a broadcast, you must add those namespaces to the `namespaces.predefined` list in your YAML config prior to upgrade. If you do not, they will cease to function after upgrading to v1.1.0 (all events on those namespaces will be ignored by your node). Note that if you are only using the default namespace, no action is needed here.
 
-**Identify usage of removed APIs**
+**Identify usage of changed APIs**
+
+_Unlikely to affect most applications, except those using non-default namespaces or other complex configuration._
+
+The primary API change in this version is that the "global" paths beginning with `/network` and `/status` have been relocated under the `/namespaces/{ns}` prefix, as this data is now specific to a namespace instead of being global. At the same time, the API server has been enhanced so that omitting a namespace from an API path will _query the default namespace_ instead. That is, querying `/messages` is now the same as querying `/namespaces/default/messages` (assuming your default namespace is named "default"). This has the effect that most of the moved APIs will continue to function without requiring changes. See below for details on the affected paths.
+
+These global routes have been moved under `/namespaces/{ns}`. Continuing to use them without the namespace prefix **will still work**, and will simply query the default namespace.
+```
+/network/diddocs/{did}
+/network/nodes
+/network/nodes/{nameOrId}
+/network/nodes/self
+/network/organizations
+/network/organizations/{nameOrId}
+/network/organizations/self
+/status
+/status/batchmanager
+```
+
+These global routes have been moved under `/namespaces/{ns}` and have also been deprecated in favor of a new route name. Continuing to use them without the namespace prefix **will still work**, and will simply query the default namespace. However, it is recommended to switch to the new API spelling when possible.
+```
+/network/identities - replaced by existing /namespaces/{ns}/identities
+/network/identities/{did} - replaced by new /namespaces/{ns}/identities/{did}
+```
+
+These global routes have been have been permanently renamed. They are deemed less likely to be used by client applications, but any usage **will be broken** by this release and must be changed after upgrading.
+```
+/status/pins - moved to /namespaces/{ns}/pins (or /pins to query the default namespace)
+/status/websockets - moved to /websockets
+```
+
+The response bodies of the following APIs have had fields removed. Any usage of the removed **will be broken** by this release and must be changed after upgrading.
+```
+/namespaces - removed all fields except "name", "description", "created"
+/namespaces/{ns} - same as above
+/namespaces/{ns}/status - removed "defaults"
+```
 
 ## Performing the Upgrade
 
