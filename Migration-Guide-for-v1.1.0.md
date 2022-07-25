@@ -1,6 +1,10 @@
 # Migration Guide for v1.1.0
 
-Hyperledger FireFly v1.1.0 is the next planned minor release. Although labeled as "minor", it includes significant new functionality around namespaces and plugins, as detailed in [FIR-12](https://github.com/hyperledger/firefly-fir/pull/12). As a result, upgrading an existing FireFly environment from any prior release may require special steps depending on the functionality used. This guide will attempt to lay out the required steps to migrate a pre-existing environment in all cases.
+Hyperledger FireFly v1.1.0 is the next planned minor release. Although labeled as "minor", it includes significant new functionality around namespaces and plugins, as detailed in [FIR-12](https://github.com/hyperledger/firefly-fir/pull/12). As a result, upgrading an existing FireFly environment from any prior release may require special steps depending on the functionality used.
+
+Significant care has been taken to ensure that backward-compatibility is preserved, and most environments can be upgraded without issues. This document is long due to the number of possible permutations, but the goal is that the majority of users will not need to perform any manual steps.
+
+However, if you wish to upgrade an existing environment with the least possible chance of any errors or downtime, this guide will attempt to lay out the required steps for all possible cases.
 
 ## Before Upgrading
 
