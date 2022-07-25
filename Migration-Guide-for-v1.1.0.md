@@ -26,7 +26,9 @@ FireFly v1.0 allowed for the dynamic creation of new namespaces by broadcasting 
 
 Applications that query `/network/organizations` or `/network/nodes` will temporarily receive _empty result lists_ after upgrading to v1.1.0, just until all identities have been re-registered (see steps in "After Upgrading"). This is because organization and node identities were broadcast on a global "ff_system" namespace in v1.0, but are no longer global in v1.1.0.
 
-If this poses a problem and you require zero downtime from these APIs, you can mitigate with the following steps in your application code:
+The simplest solution is to shut down applications until the FireFly upgrade is complete on all nodes and all identities have been re-broadcast.
+
+If this poses a problem and you require zero downtime from these APIs, you can proactively mitigate with the following steps in your application code:
 * Applications that query the `/network/organizations` may be altered to _also_ query `/namespaces/ff_system/network/organizations` and combine the results (but should disregard the second query if it fails).
 * Applications that query the `/network/nodes` may be altered to _also_ query `/namespaces/ff_system/network/nodes` and combine the results (but should disregard the second query if it fails).
 
