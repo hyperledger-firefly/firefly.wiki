@@ -18,6 +18,16 @@ _Will not affect applications that exclusively use the default namespace._
 
 FireFly v1.0 allowed for the dynamic creation of new namespaces by broadcasting a namespace definition to all nodes. This functionality is _removed_ in v1.1.0. If your network relies on any namespaces that were created via a broadcast, you must add those namespaces to the `namespaces.predefined` list in your YAML config prior to upgrade. If you do not, they will cease to function after upgrading to v1.1.0 (all events on those namespaces will be ignored by your node). Note that if you are only using the default namespace, no action is needed here.
 
+**Identify queries for organization/node identities**
+
+Applications that query `/network/organizations` or `/network/nodes` will temporarily receive _empty result lists_ after upgrading to v1.1.0, just until all identities have been re-registered (see steps in "After Upgrading"). This is because organization and node identities were broadcast on a global "ff_system" namespace in v1.0, but are no longer global in v1.1.0.
+
+If this poses a problem and you require zero downtime from these APIs, you can mitigate with the following steps in your application code:
+* Applications that query the `/network/organizations` may be altered to _also_ query `/namespaces/ff_system/network/organizations` and combine the results (but should disregard the second query if it fails).
+* Applications that query the `/network/nodes` may be altered to _also_ query `/namespaces/ff_system/network/nodes` and combine the results (but should disregard the second query if it fails).
+
+Further details on the changes to `/network` APIs are provided in the next section.
+
 **Identify usage of changed APIs**
 
 _Unlikely to affect most applications, except those using non-default namespaces or other complex configuration._
@@ -49,7 +59,7 @@ These global routes have been have been permanently renamed. They are deemed les
 /status/websockets - moved to /websockets
 ```
 
-The response bodies of the following APIs have had fields removed. Any usage of the removed **will be broken** by this release and must be changed after upgrading.
+The response bodies of the following APIs have also had fields removed. Any usage of the removed fields **will be broken** by this release and must be changed after upgrading.
 ```
 /namespaces - removed all fields except "name", "description", "created"
 /namespaces/{ns} - same as above
