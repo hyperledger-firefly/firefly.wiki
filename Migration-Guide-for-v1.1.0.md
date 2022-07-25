@@ -2,7 +2,7 @@
 
 Hyperledger FireFly v1.1.0 is the next planned minor release. Although labeled as "minor", it includes significant new functionality around namespaces and plugins, as detailed in [FIR-12](https://github.com/hyperledger/firefly-fir/pull/12). As a result, upgrading an existing FireFly environment from any prior release may require special steps depending on the functionality used.
 
-Significant care has been taken to ensure that backward-compatibility is preserved, and most environments can be upgraded without issues. This document is long due to the number of possible permutations, but the goal is that the majority of users will not need to perform any manual steps.
+Significant care has been taken to ensure that backward-compatibility is preserved, and most existing environments can be upgraded seamlessly. This document is long due to the number of possible permutations, but the goal is that the majority of users will only require minimal extra steps during upgrade.
 
 However, if you wish to upgrade an existing environment with the least possible chance of any errors or downtime, this guide will attempt to lay out the required steps for all possible cases.
 
@@ -81,6 +81,12 @@ No special considerations are needed during the upgrade. After performing the st
 **Ensure nodes start without errors**
 
 Ensure that FireFly starts without errors. There will likely be new deprecation warnings for config that was deprecated in v1.1.0, but these are safe to ignore for the moment. If you face any errors or crashes, please report the logs to the FireFly channel on Discord, and return your nodes to running the previous version of FireFly if necessary.
+
+**Re-broadcast organization and node identities**
+
+Once all nodes in the multiparty network have been upgraded and are running without errors, each node should re-broadcast its org and node identity by invoking `/network/organizations/self` and `/network/nodes/self` (or, if your application uses a non-default namespace, by invoking the `/namespace/{ns}`-prefixed versions of these APIs).
+
+This will ensure that queries to `/network/organizations` and `/network/nodes` return the expected results, and will register the identities in a way that can be supported by both V1 and V2 multiparty contracts (see "Upgrading the Multi-Party Contract").
 
 **Optional: clean up old token subscriptions**
 
