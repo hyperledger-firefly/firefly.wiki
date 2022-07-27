@@ -8,6 +8,8 @@ However, if you wish to upgrade an existing environment with the least possible 
 
 ## Before Upgrading
 
+### Common Steps
+
 **Upgrade to latest v1.0.x patch release**
 
 Before upgrading to v1.1.0, it is _strongly_ recommended to upgrade to the latest v1.0.x patch release (v1.0.3 as of the writing this document). Do not proceed any further in this guide until all nodes are successfully running the latest patch release version.
@@ -16,13 +18,20 @@ Before upgrading to v1.1.0, it is _strongly_ recommended to upgrade to the lates
 
 All items in FireFly's YAML config that were _deprecated_ at any time in the v1.0.x line will be _unsupported_ in v1.1.0. After upgrading to the latest v1.0.x patch release, you should therefore look for any deprecation warnings when starting FireFly, and ensure they are fixed before upgrading to v1.1.0. Failure to do so will cause your config file to be rejected in v1.1.0, and FireFly will fail to start.
 
-**Record all namespaces in the config file**
+### Less Common Situations
 
-_Will not affect applications that exclusively use the default namespace._
+**Record all broadcast namespaces in the config file**
+
+<details>
+<summary>Expand for migration details only if your application uses non-default namespaces.</summary>
 
 FireFly v1.0 allowed for the dynamic creation of new namespaces by broadcasting a namespace definition to all nodes. This functionality is _removed_ in v1.1.0. If your network relies on any namespaces that were created via a broadcast, you must add those namespaces to the `namespaces.predefined` list in your YAML config prior to upgrade. If you do not, they will cease to function after upgrading to v1.1.0 (all events on those namespaces will be ignored by your node).
+</details>
 
 **Identify queries for organization/node identities**
+
+<details>
+<summary>Expand for migration details only if your application queries <code>/network/organizations</code> or <code>/network/nodes</code>.</summary>
 
 Applications that query `/network/organizations` or `/network/nodes` will temporarily receive _empty result lists_ after upgrading to v1.1.0, just until all identities have been re-registered (see steps in "After Upgrading"). This is because organization and node identities were broadcast on a global "ff_system" namespace in v1.0, but are no longer global in v1.1.0.
 
@@ -33,10 +42,12 @@ If this poses a problem and you require zero downtime from these APIs, you can p
 * Applications that query the `/network/nodes` may be altered to _also_ query `/namespaces/ff_system/network/nodes` and combine the results (but should disregard the second query if it fails).
 
 Further details on the changes to `/network` APIs are provided in the next section.
+</details>
 
 **Identify usage of changed APIs**
 
-_Unlikely to affect most applications, except those using non-default namespaces or other complex configuration._
+<details>
+<summary>Expand for migration details on all changes to <code>/namespaces</code>, <code>/status</code>, and <code>/network</code> APIs.</summary>
 
 The primary API change in this version is that the "global" paths beginning with `/network` and `/status` have been relocated under the `/namespaces/{ns}` prefix, as this data is now specific to a namespace instead of being global. At the same time, the API server has been enhanced so that omitting a namespace from an API path will _query the default namespace_ instead. That is, querying `/messages` is now the same as querying `/namespaces/default/messages` (assuming your default namespace is named "default"). This has the effect that most of the moved APIs will continue to function without requiring changes. See below for details on the affected paths.
 
@@ -71,6 +82,7 @@ The response bodies of the following APIs have also had fields removed. Any usag
 /namespaces/{ns} - same as above
 /namespaces/{ns}/status - removed "defaults"
 ```
+</details>
 
 ## Performing the Upgrade
 
@@ -92,6 +104,12 @@ This will ensure that queries to `/network/organizations` and `/network/nodes` r
 
 TODO
 
+**Optional: update config file to latest format**
+
+TODO
+
 ## Upgrading the Multi-Party Contract
 
 FireFly v1.1.0 includes a new recommended version of the contract used for multi-party systems (for both [Ethereum](https://github.com/hyperledger/firefly/tree/main/smart_contracts/ethereum/solidity_firefly/contracts) and [Fabric](https://github.com/hyperledger/firefly/tree/main/smart_contracts/fabric/firefly-go/chaincode)). It also introduces a versioning method for this contract, and a path for migrating networks from one contract address to a new one.
+
+TODO
