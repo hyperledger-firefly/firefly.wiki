@@ -90,7 +90,7 @@ This will ensure that queries to `/network/organizations` and `/network/nodes` r
 
 **Optional: clean up old token subscriptions**
 
-**Optional: clean up old multiparty subscriptions**
+TODO
 
 ## Upgrading the Multi-Party Contract
 
