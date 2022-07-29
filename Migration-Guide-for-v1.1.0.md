@@ -98,11 +98,7 @@ Once all nodes in the multiparty network have been upgraded and are running with
 
 This will ensure that queries to `/network/organizations` and `/network/nodes` return the expected results, and will register the identities in a way that can be supported by both V1 and V2 multiparty contracts (see "Upgrading the Multi-Party Contract").
 
-**Optional: clean up old token subscriptions**
-
-TODO
-
-**Optional: update config file to latest format**
+**Update config file to latest format**
 
 TODO
 
