@@ -106,4 +106,24 @@ TODO
 
 FireFly v1.1.0 includes a new recommended version of the contract used for multi-party systems (for both [Ethereum](https://github.com/hyperledger/firefly/tree/main/smart_contracts/ethereum/solidity_firefly/contracts) and [Fabric](https://github.com/hyperledger/firefly/tree/main/smart_contracts/fabric/firefly-go/chaincode)). It also introduces a versioning method for this contract, and a path for migrating networks from one contract address to a new one.
 
-TODO
+It is recommended to upgrade your multi-party system to the latest contract version by following these steps.
+
+1. Compile and deploy an instance of the new FireFly contract (linked above) to your blockchain, using `ff deploy` or [a similar method](https://hyperledger.github.io/firefly/tutorials/custom_contracts/ethereum.html#contract-deployment).
+2. Edit the config file on each node in your network, to add the new contract to the multi-party contract list like so:
+```
+namespaces:
+  predefined:
+  - name: default
+    multiparty:
+      enabled: true
+      contract:
+      - location:
+          address: 0x09f107d670b2e69a700a4d9ef1687490ae1568db
+      - location:
+          address: 0x1bee32b37dc48e99c6b6bf037982eb3bee0e816b
+```
+This example assumes `0x09f1...` represents the address of the original contract, and `0x1bee...` represents the new one. Note that if you have multiple namespaces, you must repeat this step for each namespace in the config - and you must _deploy a unique contract instance_ per namespace (in the new network rules, multiple namespaces cannot share a single contract).
+
+3. After updating each node's configuration, restart the node and ensure it starts without issues.
+4. Have any member of the multi-party network invoke the `/namespaces/{ns}/network/action` FireFly API with a body of `{"type": "terminate"}`. This will terminate the old contract and instruct all members to move simultaneously to the newly configured one.
+5. Verify success by querying `/namespaces/{ns}/status` on each node and checking that the active multi-party contract matches the new address.
