@@ -1,8 +1,10 @@
 # Migration Guide for v1.1.0
 
-Hyperledger FireFly v1.1.0 is the next planned minor release. Although labeled as "minor", it includes significant new functionality around namespaces and plugins, as detailed in [FIR-12](https://github.com/hyperledger/firefly-fir/pull/12). As a result, upgrading an existing FireFly environment from any prior release may require special steps depending on the functionality used.
+Hyperledger FireFly v1.1.0 is the next planned minor release. Although labeled as "minor", it includes significant new functionality around namespaces and plugins, as detailed in [FIR-12](https://github.com/hyperledger/firefly-fir/pull/12). As a result, upgrading an existing FireFly environment from any prior release may require special steps (depending on the functionality used).
 
-Significant care has been taken to ensure that backward-compatibility is preserved, with the goal that most existing environments can be upgraded with minimal extra steps. However, this document attempts to call out all potentially breaking changes, so that users can easily assess the impact of the upgrade and any needed preparation before proceeding.
+If seamless data preservation is not required, you can simply create a new network from scratch using FireFly 1.1.0.
+
+If you want to preserve data from an existing 1.0.x network, significant care has been taken to ensure that it is possible. Most existing environments can be upgraded with minimal extra steps. This document attempts to call out all potentially breaking changes (both common and uncommon), so that you can easily assess the impact of the upgrade and any needed preparation before proceeding.
 
 ## Before Upgrading
 
@@ -15,6 +17,11 @@ Before upgrading to v1.1.0, it is _strongly_ recommended to upgrade to the lates
 **Fix any deprecated config usage**
 
 All items in FireFly's YAML config that were _deprecated_ at any time in the v1.0.x line will be _unsupported_ in v1.1.0. After upgrading to the latest v1.0.x patch release, you should therefore look for any deprecation warnings when starting FireFly, and ensure they are fixed before upgrading to v1.1.0. Failure to do so will cause your config file to be rejected in v1.1.0, and FireFly will fail to start.
+
+You can utilize the [ffconfig](https://github.com/hyperledger/firefly/tree/main/ffconfig) tool to automatically check and fix deprecated config with a command such as:
+```
+ffconfig migrate -f <input-file> -o <output-file> --to 1.0.3
+```
 
 ### Less Common Situations
 
@@ -84,7 +91,16 @@ The response bodies of the following APIs have also had fields removed. Any usag
 
 ## Performing the Upgrade
 
-No special considerations are needed during the upgrade. After performing the steps above, bring FireFly down and replace it with the new v1.1.0 binary, then start it up again.
+**Backup current data**
+
+Before beginning the upgrade, it is recommended to take a full backup of your FireFly database(s).
+If you encounter any serious issues after the upgrade, you should revert to the old binary and restore
+your database snapshot. While down-migrations are provided to revert a database in place, they are
+not guaranteed to work in all scenarios.
+
+**Upgrade binary**
+
+Bring FireFly down, replace it with the new v1.1.0 binary, then start it again.
 
 ## After Upgrading
 
@@ -100,13 +116,21 @@ This will ensure that queries to `/network/organizations` and `/network/nodes` r
 
 **Update config file to latest format**
 
-TODO
+Once the network is stable, you should update your config file(s) again to remove deprecated
+configuration and set yourself up to take advantage of all the new configuration options
+available in v1.1.0.
+
+You can utilize the [ffconfig](https://github.com/hyperledger/firefly/tree/main/ffconfig) tool to automatically check and fix deprecated config with a command such as:
+```
+ffconfig migrate -f <input-file> -o <output-file>
+```
 
 ## Upgrading the Multi-Party Contract
 
 FireFly v1.1.0 includes a new recommended version of the contract used for multi-party systems (for both [Ethereum](https://github.com/hyperledger/firefly/tree/main/smart_contracts/ethereum/solidity_firefly/contracts) and [Fabric](https://github.com/hyperledger/firefly/tree/main/smart_contracts/fabric/firefly-go/chaincode)). It also introduces a versioning method for this contract, and a path for migrating networks from one contract address to a new one.
 
-It is recommended to upgrade your multi-party system to the latest contract version by following these steps.
+After upgrading FireFly itself, it is recommended to upgrade your multi-party system to the
+latest contract version by following these steps.
 
 1. Compile and deploy an instance of the new FireFly contract (linked above) to your blockchain, using `ff deploy` or [a similar method](https://hyperledger.github.io/firefly/tutorials/custom_contracts/ethereum.html#contract-deployment).
 2. Edit the config file on each node in your network, to add the new contract to the multi-party contract list like so:
