@@ -1,3 +1,5 @@
+## Overview
+
 Hyperledger FireFly v1.1.0 is the next planned minor release. Although labeled as "minor", it includes significant new functionality around namespaces and plugins, as detailed in [FIR-12](https://github.com/hyperledger/firefly-fir/pull/12). As a result, upgrading an existing FireFly environment from any prior release may require special steps (depending on the functionality used).
 
 If seamless data preservation is not required, you can simply create a new network from scratch using FireFly 1.1.0.
