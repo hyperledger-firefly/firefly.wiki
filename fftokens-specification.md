@@ -6,7 +6,55 @@ Two implementations of this specification have been created to date (both based 
 
 ## REST APIs
 
-TODO
+This is the minimum set of APIs that must be implemented by a conforming token connector. A connector may choose to expose other APIs for its own purposes. All requests and responses to the APIs below are encoded as JSON.
+
+### `POST /api/v1/createpool`
+
+Create a new token pool.
+
+**Request**
+```
+{
+  "type": "",
+  "data": "",
+  "config": {}
+}
+```
+
+* **type:** The type of pool to create. Currently supported types are "fungible" and "nonfungible". It is recommended (but not required) that token connectors support both. Unrecognized/unsupported types should be rejected with HTTP 400.
+* **data:** An arbitrary data string that should be returned in the sync or async response to this creation request.
+
+**Response**
+```
+```
+
+### `POST /activatepool`
+
+Activate a token pool to begin receiving transfers.
+
+**Request**
+```
+{
+  "poolLocator": "",
+  "poolData": ""
+}
+```
+
+**Response**
+```
+```
+
+`POST /mint`
+
+Mint new tokens (inputs: poolLocator, to, amount, data)
+
+POST /burn
+
+Burn tokens (inputs: poolLocator, tokenIndex, from, amount, data)
+
+POST /transfer
+
+Transfer tokens (inputs: poolLocator, tokenIndex, from, to, amount, data)
 
 ## Websocket events
 
