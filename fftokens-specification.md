@@ -15,12 +15,12 @@ Create a new token pool.
 **Request**
 ```
 {
-  "type": "",
-  "data": "",
-  "requestId": "",
-  "signer": "",
-  "name": "",
-  "symbol": "",
+  "type": "fungible",
+  "data": "metadata-here",
+  "requestId": "1",
+  "signer": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "name": "FFCoin",
+  "symbol": "FFC",
   "config": {}
 }
 ```
@@ -40,12 +40,12 @@ Create a new token pool.
 HTTP 200: pool creation was successful, and the pool details are returned in the response
 ```
 {
-  "type": "",
-  "data": "",
-  "poolLocator": "",
-  "standard": "",
-  "symbol": "",
-  "decimals": 0,
+  "type": "fungible",
+  "data": "metadata-here",
+  "poolLocator": "id=F1",
+  "standard": "ERC20",
+  "symbol": "FFC",
+  "decimals": 18,
   "info": {},
   "blockchain": {}
 }
