@@ -25,13 +25,15 @@ Create a new token pool.
 }
 ```
 
-* **type:** The type of pool to create. Currently supported types are "fungible" and "nonfungible". It is recommended (but not required) that token connectors support both. Unrecognized/unsupported types should be rejected with HTTP 400.
-* **data:** An arbitrary data string that should be returned in the sync or async response to this creation request.
-* **requestId:**
-* **signer:**
-* **name:** (OPTIONAL) If supported by this token contract, this is a requested name for the token pool. May be ignored at the connector's discretion.
-* **symbol:** (OPTIONAL) If supported by this token contract, this is a requested symbol for the token pool. May be ignored at the connector's discretion.
-* **config:** (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the token pool is created.
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| type | string enum | The type of pool to create. Currently supported types are "fungible" and "nonfungible". It is recommended (but not required) that token connectors support both. Unrecognized/unsupported types should be rejected with HTTP 400. |
+| data | string | A data string that should be returned in the connector's response to this creation request. |
+| requestId | string | |
+| signer | string | |
+| name | string | (OPTIONAL) If supported by this token contract, this is a requested name for the token pool. May be ignored at the connector's discretion. |
+| symbol | string | (OPTIONAL) If supported by this token contract, this is a requested symbol for the token pool. May be ignored at the connector's discretion. |
+| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the token pool is created. |
 
 **Response**
 
