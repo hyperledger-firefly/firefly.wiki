@@ -55,7 +55,7 @@ HTTP 202: request was successful, but pool will be created asynchronously, with 
 ```
 ```
 
-### `POST /activatepool`
+### `POST /api/v1/activatepool`
 
 Activate a token pool to begin receiving transfers.
 
