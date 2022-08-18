@@ -23,7 +23,7 @@ You can utilize the [ffconfig](https://github.com/hyperledger/firefly/tree/main/
 ffconfig migrate -f <input-file> -o <output-file> --to 1.0.3
 ```
 
-Note that if you are attempting to migrate a Dockerized development environment (such as one stood up by the firefly-cli), you may need to edit the config file _inside_ the Docker. Environments created by a CLI prior to [v1.1.0-alpha.2](https://github.com/hyperledger/firefly-cli/releases/tag/v1.1.0-alpha.2) do not expose the config file outside the Docker container.
+Note that if you are attempting to migrate a Dockerized development environment (such as one stood up by the firefly-cli), you may need to edit the config file _inside_ the Docker. Environments created by a 1.0.x CLI do not expose the config file outside the Docker container.
 
 ### Less Common Situations
 
