@@ -95,14 +95,14 @@ The response bodies of the following APIs have also had fields removed. Any usag
 
 **Backup current data**
 
-Before beginning the upgrade, it is recommended to take a full backup of your FireFly database(s).
+Before beginning the upgrade, it is recommended to take a **full backup** of your FireFly database(s).
 If you encounter any serious issues after the upgrade, you should revert to the old binary and restore
 your database snapshot. While down-migrations are provided to revert a database in place, they are
 not guaranteed to work in all scenarios.
 
-**Upgrade binary**
+**Upgrade FireFly and all dependencies**
 
-Bring FireFly down, replace it with the new v1.1.0 binary, then start it again.
+Bring FireFly down and replace it with the new v1.1.0 binary. You should also replace other runtimes (such as blockchain, data exchange, and token connectors) with the supported versions noted in the [v1.1.0 release](https://github.com/hyperledger/firefly/releases/tag/v1.1.0). Once all binaries have been replaced, start them up again.
 
 ## After Upgrading
 
