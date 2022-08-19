@@ -12,7 +12,7 @@ If you want to preserve data from an existing 1.0.x network, significant care ha
 
 **Upgrade to latest v1.0.x patch release**
 
-Before upgrading to v1.1.0, it is _strongly_ recommended to upgrade to the latest v1.0.x patch release (v1.0.3 as of the writing this document). Do not proceed any further in this guide until all nodes are successfully running the latest patch release version.
+Before upgrading to v1.1.0, it is _strongly_ recommended to upgrade to the latest v1.0.x patch release (v1.0.4 as of the writing this document). Do not proceed any further in this guide until all nodes are successfully running the latest patch release version.
 
 **Fix any deprecated config usage**
 
@@ -20,7 +20,7 @@ All items in FireFly's YAML config that were _deprecated_ at any time in the v1.
 
 You can utilize the [ffconfig](https://github.com/hyperledger/firefly/tree/main/ffconfig) tool to automatically check and fix deprecated config with a command such as:
 ```
-ffconfig migrate -f <input-file> -o <output-file> --to 1.0.3
+ffconfig migrate -f <input-file> -o <output-file> --to 1.0.4
 ```
 
 Note that if you are attempting to migrate a Dockerized development environment (such as one stood up by the firefly-cli), you may need to edit the config file _inside_ the Docker. Environments created by a v1.0.x CLI do not expose the config file outside the Docker container.
