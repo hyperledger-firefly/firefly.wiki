@@ -91,6 +91,25 @@ The response bodies of the following APIs have also had fields removed. Any usag
 ```
 </details>
 
+**Adjust or remove usage of admin APIs**
+
+<details>
+<summary>Expand for migration details on all changes to <code>/admin</code> and <code>/spi</code>.</summary>
+
+FireFly provides an administrative API in addition to the normal API. In v1.1, this has been renamed to
+SPI (Service Provider Interface). Consequently, all of the routes have moved from `/admin` to `/spi`, and
+the config section has been renamed from `admin` to `spi`. There is no automatic migration provided, so
+any usage of the old routes will need to be changed, and your config file will need to be adjusted if you
+wish to keep the SPI enabled (although it is perfectly fine to have both `admin` and `spi` sections if
+needed for migration).
+
+The ability to set FireFly config via these routes has also been removed. Any usage of the `/admin/config`
+routes must be discontinued, and config should be set exclusively by editing the FireFly config file.
+The only route retained from this functionality was `/admin/config/reset`, which has been renamed to
+`/spi/reset` - this will continue to be available for performing a soft reset that reloads FireFly's config.
+
+</details>
+
 ## Performing the Upgrade
 
 **Backup current data**
