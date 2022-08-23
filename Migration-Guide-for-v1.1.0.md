@@ -96,7 +96,7 @@ The response bodies of the following APIs have also had fields removed. Any usag
 <details>
 <summary>Expand for migration details on all changes to <code>/admin</code> and <code>/spi</code>.</summary>
 
-FireFly provides an administrative API in addition to the normal API. In v1.1, this has been renamed to
+FireFly provides an administrative API in addition to the normal API. In v1.1.0, this has been renamed to
 SPI (Service Provider Interface). Consequently, all of the routes have moved from `/admin` to `/spi`, and
 the config section has been renamed from `admin` to `spi`. There is no automatic migration provided, so
 any usage of the old routes will need to be changed, and your config file will need to be adjusted if you
