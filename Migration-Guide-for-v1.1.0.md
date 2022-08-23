@@ -23,6 +23,8 @@ You can utilize the [ffconfig](https://github.com/hyperledger/firefly/tree/main/
 ffconfig migrate -f <input-file> -o <output-file> --to 1.0.4
 ```
 
+This should ensure your config file is acceptable to 1.0.x _or_ 1.1.x.
+
 Note that if you are attempting to migrate a Dockerized development environment (such as one stood up by the firefly-cli), you may need to edit the config file _inside_ the Docker. Environments created by a v1.0.x CLI do not expose the config file outside the Docker container.
 
 ### Less Common Situations
