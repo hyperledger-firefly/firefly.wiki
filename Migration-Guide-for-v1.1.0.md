@@ -8,6 +8,8 @@ If you want to preserve data from an existing 1.0.x network, significant care ha
 
 ## Before Upgrading
 
+These steps are all safe to do while running FireFly v1.0.x. While they do not _have_ to be done prior to upgrading, performing them ahead of time may allow you to preemptively fix some problems and ease the migration to v1.1.0.
+
 ### Common Steps
 
 **Upgrade to latest v1.0.x patch release**
