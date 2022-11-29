@@ -1,3 +1,5 @@
+### Overview
+
 FireFly core supports API calls being made idempotent as of release [1.1.2](https://github.com/hyperledger/firefly/releases/tag/v1.1.2).
 
 API callers can provide their own unique identifier (an arbitrary string up to 256 characters) that uniquely identifies the request they are submitting. So if there is a network connectivity failure, or an abrupt termination of either runtime, the application can safely attempt to resubmit the REST API call and be returned a 409 Conflict HTTP code.
