@@ -10,4 +10,4 @@ FireFly already uses an idempotent interface downstream to key plugins:
 * EVMConnect blockchain operations - fully idempotent, using the operation ID
 * Token operations - inherit idempotence from the blockchain connector they communicate with
 
-The interface between FireFly and EthConnect for blockchain operations is not currently fully idempotent. The recommended choice for EVM compatible blockchain plugin is FireFly EVMConnect
+The interface between FireFly and EthConnect for blockchain operations is not currently fully idempotent. The recommended choice for EVM compatible blockchain connector is FireFly EVMConnect
