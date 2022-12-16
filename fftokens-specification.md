@@ -18,11 +18,11 @@ Create a new token pool.
 ```
 {
   "type": "fungible",
-  "data": "metadata-here",
-  "requestId": "1",
   "signer": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
   "name": "FFCoin",
   "symbol": "FFC",
+  "data": "metadata-here",
+  "requestId": "1",
   "config": {}
 }
 ```
@@ -30,16 +30,16 @@ Create a new token pool.
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
 | type | string enum | The type of pool to create. Currently supported types are "fungible" and "nonfungible". It is recommended (but not required) that token connectors support both. Unrecognized/unsupported types should be rejected with HTTP 400. |
-| data | string | A data string that should be returned in the connector's response to this creation request. |
-| requestId | string | |
-| signer | string | |
+| signer | string | The signing identity to be used for the transaction, in a format understood by this connector. |
 | name | string | (OPTIONAL) If supported by this token contract, this is a requested name for the token pool. May be ignored at the connector's discretion. |
 | symbol | string | (OPTIONAL) If supported by this token contract, this is a requested symbol for the token pool. May be ignored at the connector's discretion. |
+| requestId | string | (OPTIONAL) A unique identifier for this request. Will be included in the "receipt" websocket event to match receipts to requests. |
+| data | string | (OPTIONAL) A data string that should be returned in the connector's response to this creation request. |
 | config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the token pool is created. |
 
 **Response**
 
-HTTP 200: pool creation was successful, and the pool details are returned in the response
+HTTP 200: pool creation was successful, and the pool details are returned in the response.
 ```
 {
   "type": "fungible",
@@ -53,46 +53,67 @@ HTTP 200: pool creation was successful, and the pool details are returned in the
 }
 ```
 
-HTTP 202: request was successful, but pool will be created asynchronously, with final status reported on the websocket
+HTTP 202: request was accepted, but pool will be created asynchronously, with receipt and pool details reported later on the websocket.
 ```
+{
+  "id": "b84ab27d-0d50-42a6-9c26-2fda5eb901ba"
+}
 ```
 
 ### `POST /api/v1/activatepool`
 
-Activate a token pool to begin receiving transfers.
+Activate a token pool to begin receiving events.
 
 **Request**
 ```
 {
-  "poolLocator": "",
-  "poolData": "",
-  "requestId": "",
+  "poolLocator": "id=F1",
+  "poolData": "extra-pool-info",
+  "requestId": "1",
   "config": {}
 }
 ```
 
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| poolLocator | string | The locator of the pool, as supplied by the output of the pool creation. |
+| poolData | string | (OPTIONAL) A data string that should be permanently attached to this pool and returned in all events. |
+| requestId | string | (OPTIONAL) A unique identifier for this request. Will be included in the "receipt" websocket event to match receipts to requests. |
+| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. This should be the same `config` object that was passed when the pool was created. |
+
 **Response**
 
-HTTP 200: pool activation was successful, and the pool details are returned in the response
+HTTP 200: pool activation was successful, and the pool details are returned in the response.
 ```
 See HTTP 200 for /createpool
 ```
 
-HTTP 202: request was successful, but pool will be created asynchronously, with final status reported on the websocket
+HTTP 202: request was accepted, but pool will be activated asynchronously, with final receipt and pool details reported later on the websocket.
 ```
+{
+  "id": "b84ab27d-0d50-42a6-9c26-2fda5eb901ba"
+}
 ```
 
-`POST /mint`
+HTTP 204: activation was successful - no separate receipt will be delivered, but pool details will be reported later on the websocket.
+
+```
+No body
+```
+
+### `POST /api/v1/mint`
 
 Mint new tokens (inputs: poolLocator, to, amount, data)
 
-POST /burn
+### `POST /api/v1/burn`
 
 Burn tokens (inputs: poolLocator, tokenIndex, from, amount, data)
 
-POST /transfer
+### `POST /api/v1/transfer`
 
 Transfer tokens (inputs: poolLocator, tokenIndex, from, to, amount, data)
+
+### `POST /api/v1/approval`
 
 ## Websocket events
 
