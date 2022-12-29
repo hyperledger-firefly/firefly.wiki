@@ -370,7 +370,7 @@ while a burn will omit the "to" field.
 
 ```
 {
-  "id": "",
+  "id": "1",
   "data": "transfer-metadata",
   "poolLocator": "id=F1",
   "poolData": "extra-pool-info",
