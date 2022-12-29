@@ -41,11 +41,11 @@ Create a new token pool.
 
 HTTP 200: pool creation was successful, and the pool details are returned in the response.
 
-_See Response Types: Token Pool_
+_See [Response Types: Token Pool](#token-pool-1)_
 
 HTTP 202: request was accepted, but pool will be created asynchronously, with receipt and pool details reported later on the websocket.
 
-_See Response Types: Async Request_
+_See [Response Types: Async Request](#async-request)_
 
 ### `POST /activatepool`
 
