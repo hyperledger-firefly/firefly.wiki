@@ -72,11 +72,11 @@ Activate a token pool to begin receiving events.
 
 HTTP 200: pool activation was successful, and the pool details are returned in the response.
 
-_See Response Types: Token Pool_
+_See [Response Types: Token Pool](#token-pool-1)_
 
 HTTP 202: request was accepted, but pool will be activated asynchronously, with final receipt and pool details reported later on the websocket.
 
-_See Response Types: Async Request_
+_See [Response Types: Async Request](#async-request)_
 
 HTTP 204: activation was successful - no separate receipt will be delivered, but pool details will be reported later on the websocket.
 
@@ -117,7 +117,7 @@ Mint new tokens.
 
 HTTP 202: request was accepted, but mint will occur asynchronously, with final receipt and transfer details reported later on the websocket.
 
-_See Response Types: Async Request_
+_See [Response Types: Async Request](#async-request)_
 
 ### `POST /burn`
 
@@ -152,7 +152,7 @@ Burn tokens.
 
 HTTP 202: request was accepted, but burn will occur asynchronously, with final receipt and transfer details reported later on the websocket.
 
-_See Response Types: Async Request_
+_See [Response Types: Async Request](#async-request)_
 
 ### `POST /transfer`
 
@@ -189,7 +189,7 @@ Transfer tokens from one address to another.
 
 HTTP 202: request was accepted, but transfer will occur asynchronously, with final receipt and transfer details reported later on the websocket.
 
-_See Response Types: Async Request_
+_See [Response Types: Async Request](#async-request)_
 
 ### `POST /approval`
 
@@ -222,7 +222,7 @@ Approve another identity to manage tokens.
 
 HTTP 202: request was accepted, but approval will occur asynchronously, with final receipt and approval details reported later on the websocket.
 
-_See Response Types: Async Request_
+_See [Response Types: Async Request](#async-request)_
 
 ## Websocket Events
 
@@ -240,37 +240,37 @@ The `event` name will match one of the names listed below, and the `data` payloa
 
 An asynchronous operation has completed.
 
-_See Response Types: Receipt_
+_See [Response Types: Receipt](#receipt-1)_
 
 ### `token-pool`
 
 A new token pool has been created or activated.
 
-_See Response Types: Token Pool_
+_See [Response Types: Token Pool](#token-pool-1)_
 
 ### `token-mint`
 
 Tokens have been minted.
 
-_See Response Types: Token Transfer_
+_See [Response Types: Token Transfer](#token-transfer-1)_
 
 ### `token-burn`
 
 Tokens have been burned.
 
-_See Response Types: Token Transfer_
+_See [Response Types: Token Transfer](#token-transfer-1)_
 
 ### `token-transfer`
 
 Tokens have been transferred.
 
-_See Response Types: Token Transfer_
+_See [Response Types: Token Transfer](#token-transfer-1)_
 
 ### `token-approval`
 
 Token approvals have changed.
 
-_See Response Types: Token Approval_
+_See [Response Types: Token Approval](#token-approval-1)_
 
 ## Response Types
 
