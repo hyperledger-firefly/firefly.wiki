@@ -21,7 +21,7 @@ Create a new token pool.
   "signer": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
   "name": "FFCoin",
   "symbol": "FFC",
-  "data": "metadata-here",
+  "data": "pool-metadata",
   "requestId": "1",
   "config": {}
 }
@@ -84,21 +84,164 @@ _No body_
 
 ### `POST /api/v1/mint`
 
-Mint new tokens (inputs: poolLocator, to, amount, data)
+Mint new tokens.
+
+**Request**
+
+```
+{
+  "poolLocator": "id=F1",
+  "signer": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "to": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "amount": "10",
+  "tokenIndex": "1",
+  "uri": "ipfs://000000",
+  "requestId": "1",
+  "data": "transfer-metadata",
+  "config": {}
+}
+```
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| poolLocator | string | The locator of the pool, as supplied by the output of the pool creation. |
+| signer | string | The signing identity to be used for the blockchain transaction, in a format understood by this connector. |
+| to | string | The identity to receive the minted tokens, in a format understood by this connector. |
+| amount | number string | The amount of tokens to mint. |
+| tokenIndex | string | (OPTIONAL) For non-fungible tokens that require choosing an index at mint time, the index of the specific token to mint. |
+| uri | string | (OPTIONAL) For non-fungible tokens that support choosing a URI at mint time, the URI to be attached to the token. |
+| requestId | string | (OPTIONAL) A unique identifier for this request. Will be included in the "receipt" websocket event to match receipts to requests. |
+| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the token pool is created. |
+
+**Response**
+
+HTTP 202: request was accepted, but mint will occur asynchronously, with final receipt and transfer details reported later on the websocket.
+
+_See Response Types: Async Request_
 
 ### `POST /api/v1/burn`
 
-Burn tokens (inputs: poolLocator, tokenIndex, from, amount, data)
+Burn tokens.
+
+**Request**
+
+```
+{
+  "poolLocator": "id=F1",
+  "signer": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "from": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "amount": "10",
+  "tokenIndex": "1",
+  "requestId": "1",
+  "data": "transfer-metadata",
+  "config": {}
+}
+```
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| poolLocator | string | The locator of the pool, as supplied by the output of the pool creation. |
+| signer | string | The signing identity to be used for the blockchain transaction, in a format understood by this connector. |
+| from | string | The identity that currently owns the tokens to be burned, in a format understood by this connector. |
+| amount | number string | The amount of tokens to burn. |
+| tokenIndex | string | (OPTIONAL) For non-fungible tokens, the index of the specific token to burn. |
+| requestId | string | (OPTIONAL) A unique identifier for this request. Will be included in the "receipt" websocket event to match receipts to requests. |
+| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the token pool is created. |
+
+**Response**
+
+HTTP 202: request was accepted, but burn will occur asynchronously, with final receipt and transfer details reported later on the websocket.
+
+_See Response Types: Async Request_
 
 ### `POST /api/v1/transfer`
 
-Transfer tokens (inputs: poolLocator, tokenIndex, from, to, amount, data)
+Transfer tokens from one address to another.
+
+**Request**
+
+```
+{
+  "poolLocator": "id=F1",
+  "signer": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "from": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "to": "0xb107ed9caa1323b7bc36e81995a4658ec2251951",
+  "amount": "1",
+  "tokenIndex": "1",
+  "requestId": "1",
+  "data": "transfer-metadata",
+  "config": {}
+}
+```
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| poolLocator | string | The locator of the pool, as supplied by the output of the pool creation. |
+| signer | string | The signing identity to be used for the blockchain transaction, in a format understood by this connector. |
+| from | string | The identity to be used for the source of the transfer, in a format understood by this connector. |
+| to | string | The identity to be used for the destination of the transfer, in a format understood by this connector. |
+| amount | number string | The amount of tokens to transfer. |
+| tokenIndex | string | (OPTIONAL) For non-fungible tokens, the index of the specific token to transfer. |
+| requestId | string | (OPTIONAL) A unique identifier for this request. Will be included in the "receipt" websocket event to match receipts to requests. |
+| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the token pool is created. |
+
+**Response**
+
+HTTP 202: request was accepted, but transfer will occur asynchronously, with final receipt and transfer details reported later on the websocket.
+
+_See Response Types: Async Request_
 
 ### `POST /api/v1/approval`
 
-## Websocket events
+TBD
 
-TODO
+## Websocket Events
+
+All websocket events are a JSON string of the form:
+```
+{
+  "event": "event-name",
+  "data": {}
+}
+```
+
+The `event` name will match one of the names listed below, and the `data` payload will correspond to the linked response object.
+
+### `receipt`
+
+An asynchronous operation has completed.
+
+_See Response Types: Receipt_
+
+### `token-pool`
+
+A new token pool has been created or activated.
+
+_See Response Types: Token Pool_
+
+### `token-mint`
+
+Tokens have been minted.
+
+_See Response Types: Token Transfer_
+
+### `token-burn`
+
+Tokens have been burned.
+
+_See Response Types: Token Transfer_
+
+### `token-transfer`
+
+Tokens have been transferred.
+
+_See Response Types: Token Transfer_
+
+### `token-approval`
+
+Token approvals have changed.
+
+_See Response Types: Token Approval_
 
 ## Response Types
 
@@ -112,12 +255,24 @@ Many operations may happen asynchronously in the background, and will return onl
 }
 ```
 
+### Receipt
+
+```
+  "headers": {
+    "type": "",
+    "requestId": ""
+  }
+  "transactionHash": "",
+  "errorMessage": ""
+}
+```
+
 ### Token Pool
 
 ```
 {
   "type": "fungible",
-  "data": "metadata-here",
+  "data": "pool-metadata",
   "poolLocator": "id=F1",
   "standard": "ERC20",
   "symbol": "FFC",
@@ -139,3 +294,42 @@ Many operations may happen asynchronously in the background, and will return onl
 | info | object | (OPTIONAL) Additional information about the pool. Each connector may define the format for this object. |
 | signer | string | (OPTIONAL) If this operation triggered a blockchain transaction, the signing identity used for the transaction. |
 | blockchain | object | (OPTIONAL) If this operation triggered a blockchain transaction, contains details on the blockchain event in FireFly's standard blockchain event format. |
+
+### Token Transfer
+
+Note that mint and burn operations are just specialized versions of transfer. A mint will omit the "from" field,
+while a burn will omit the "to" field.
+
+```
+{
+  "id": "1",
+  "data": "transfer-metadata",
+  "poolLocator": "id=F1",
+  "poolData": "extra-pool-info",
+  "from": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "to": "0xb107ed9caa1323b7bc36e81995a4658ec2251951",
+  "amount": "1",
+  "tokenIndex": "1",
+  "uri": "ipfs://000000",
+  "signer": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "blockchain": {}
+}
+```
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| id | string | An identifier for this transfer. Must be unique for every transfer within this pool. |
+| data | string | A copy of the data that was passed in on the mint/burn/transfer request. |
+| poolLocator | string | The locator of the pool, as supplied by the output of the pool creation. |
+| poolData | string | The extra data associated with the pool at pool activation. |
+| from | string | The identity used for the source of the transfer. |
+| to | string | The identity used for the destination of the transfer. |
+| amount | number string | The amount of tokens transferred. |
+| tokenIndex | string | (OPTIONAL) For non-fungible tokens, the index of the specific token transferred. |
+| uri | string | (OPTIONAL) For non-fungible tokens, the URI attached to the token. |
+| signer | string | (OPTIONAL) If this operation triggered a blockchain transaction, the signing identity used for the transaction. |
+| blockchain | object | (OPTIONAL) If this operation triggered a blockchain transaction, contains details on the blockchain event in FireFly's standard blockchain event format. |
+
+### Token Approval
+
+TBD
