@@ -296,6 +296,13 @@ Many operations may happen asynchronously in the background, and will return onl
 }
 ```
 
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| headers.type | string enum | The type of this response. Should be "TransactionSuccess", "TransactionUpdate", or "TransactionFailed". |
+| headers.requestId | string | The ID of the request to which this receipt should correlate. |
+| transactionHash | string | The unique identifier for the blockchain transaction which generated this receipt. |
+| errorMessage| string | (OPTIONAL) If this is a failure, contains details on the reason for the failure. |
+
 ### Token Pool
 
 ```
