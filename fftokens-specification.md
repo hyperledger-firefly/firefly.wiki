@@ -8,9 +8,9 @@ Two implementations of this specification have been created to date (both based 
 
 ## REST APIs
 
-This is the minimum set of APIs that must be implemented by a conforming token connector. A connector may choose to expose other APIs for its own purposes. All requests and responses to the APIs below are encoded as JSON.
+This is the minimum set of APIs that must be implemented by a conforming token connector. A connector may choose to expose other APIs for its own purposes. All requests and responses to the APIs below are encoded as JSON. The APIs are currently understood to live under a `/api/v1` prefix.
 
-### `POST /api/v1/createpool`
+### `POST /createpool`
 
 Create a new token pool.
 
@@ -47,7 +47,7 @@ HTTP 202: request was accepted, but pool will be created asynchronously, with re
 
 _See Response Types: Async Request_
 
-### `POST /api/v1/activatepool`
+### `POST /activatepool`
 
 Activate a token pool to begin receiving events.
 
@@ -82,7 +82,7 @@ HTTP 204: activation was successful - no separate receipt will be delivered, but
 
 _No body_
 
-### `POST /api/v1/mint`
+### `POST /mint`
 
 Mint new tokens.
 
@@ -111,7 +111,7 @@ Mint new tokens.
 | tokenIndex | string | (OPTIONAL) For non-fungible tokens that require choosing an index at mint time, the index of the specific token to mint. |
 | uri | string | (OPTIONAL) For non-fungible tokens that support choosing a URI at mint time, the URI to be attached to the token. |
 | requestId | string | (OPTIONAL) A unique identifier for this request. Will be included in the "receipt" websocket event to match receipts to requests. |
-| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the token pool is created. |
+| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the mint is carried out. |
 
 **Response**
 
@@ -119,7 +119,7 @@ HTTP 202: request was accepted, but mint will occur asynchronously, with final r
 
 _See Response Types: Async Request_
 
-### `POST /api/v1/burn`
+### `POST /burn`
 
 Burn tokens.
 
@@ -146,7 +146,7 @@ Burn tokens.
 | amount | number string | The amount of tokens to burn. |
 | tokenIndex | string | (OPTIONAL) For non-fungible tokens, the index of the specific token to burn. |
 | requestId | string | (OPTIONAL) A unique identifier for this request. Will be included in the "receipt" websocket event to match receipts to requests. |
-| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the token pool is created. |
+| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the burn is carried out. |
 
 **Response**
 
@@ -154,7 +154,7 @@ HTTP 202: request was accepted, but burn will occur asynchronously, with final r
 
 _See Response Types: Async Request_
 
-### `POST /api/v1/transfer`
+### `POST /transfer`
 
 Transfer tokens from one address to another.
 
@@ -183,7 +183,7 @@ Transfer tokens from one address to another.
 | amount | number string | The amount of tokens to transfer. |
 | tokenIndex | string | (OPTIONAL) For non-fungible tokens, the index of the specific token to transfer. |
 | requestId | string | (OPTIONAL) A unique identifier for this request. Will be included in the "receipt" websocket event to match receipts to requests. |
-| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the token pool is created. |
+| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the transfer is carried out. |
 
 **Response**
 
@@ -191,9 +191,38 @@ HTTP 202: request was accepted, but transfer will occur asynchronously, with fin
 
 _See Response Types: Async Request_
 
-### `POST /api/v1/approval`
+### `POST /approval`
 
-TBD
+Approve another identity to manage tokens.
+
+**Request**
+
+```
+{
+  "poolLocator": "id=F1",
+  "signer": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "operator": "0xb107ed9caa1323b7bc36e81995a4658ec2251951",
+  "approved": true,
+  "requestId": "1",
+  "data": "approval-metadata",
+  "config": {}
+}
+```
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| poolLocator | string | The locator of the pool, as supplied by the output of the pool creation. |
+| signer | string | The signing identity to be used for the blockchain transaction, in a format understood by this connector. |
+| operator | string | The identity to be approved (or unapproved) for managing the signer's tokens. |
+| approved | boolean | Whether to approve (the default) or unapprove. |
+| requestId | string | (OPTIONAL) A unique identifier for this request. Will be included in the "receipt" websocket event to match receipts to requests. |
+| config | object | (OPTIONAL) An arbitrary JSON object where the connector may accept additional parameters if desired. Each connector may define its own valid options to influence how the approval is carried out. |
+
+**Response**
+
+HTTP 202: request was accepted, but approval will occur asynchronously, with final receipt and approval details reported later on the websocket.
+
+_See Response Types: Async Request_
 
 ## Websocket Events
 
@@ -332,4 +361,30 @@ while a burn will omit the "to" field.
 
 ### Token Approval
 
-TBD
+```
+{
+  "id": "",
+  "data": "transfer-metadata",
+  "poolLocator": "id=F1",
+  "poolData": "extra-pool-info",
+  "operator": "0xb107ed9caa1323b7bc36e81995a4658ec2251951",
+  "approved": true,
+  "subject": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A:0xb107ed9caa1323b7bc36e81995a4658ec2251951",
+  "info": {},
+  "signer": "0x0Ef1D0Dd56a8FB1226C0EaC374000B81D6c8304A",
+  "blockchain": {}
+}
+```
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| id | string | An identifier for this approval. Must be unique for every approval within this pool. |
+| data | string | A copy of the data that was passed in on the approval request. |
+| poolLocator | string | The locator of the pool, as supplied by the output of the pool creation. |
+| poolData | string | The extra data associated with the pool at pool activation. |
+| operator | string | The identity that was approved (or unapproved) for managing tokens. |
+| approved | boolean | Whether this was an approval or unapproval. |
+| subject | string | A string identifying the scope of the approval, generated by the connector. Approvals with the same subject are understood replace one another, so that a previously-recorded approval becomes inactive. This string may be a combination of the identities involved, the token index, etc. |
+| info | object | (OPTIONAL) Additional information about the approval. Each connector may define the format for this object. |
+| signer | string | (OPTIONAL) If this operation triggered a blockchain transaction, the signing identity used for the transaction. |
+| blockchain | object | (OPTIONAL) If this operation triggered a blockchain transaction, contains details on the blockchain event in FireFly's standard blockchain event format. |
