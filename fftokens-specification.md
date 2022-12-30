@@ -389,7 +389,7 @@ while a burn will omit the "to" field.
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
 | id | string | An identifier for this transfer. Must be unique for every transfer within this pool. |
-| data | string | A copy of the data that was passed in on the mint/burn/transfer request. |
+| data | string | A copy of the data that was passed in on the mint/burn/transfer request. May be omitted if the token contract does not support a method of attaching extra data (will result in reduced ability for FireFly to correlate the inputs and outputs of the transaction). |
 | poolLocator | string | The locator of the pool, as supplied by the output of the pool creation. |
 | poolData | string | The extra data associated with the pool at pool activation. |
 | from | string | The identity used for the source of the transfer. |
@@ -420,7 +420,7 @@ while a burn will omit the "to" field.
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
 | id | string | An identifier for this approval. Must be unique for every approval within this pool. |
-| data | string | A copy of the data that was passed in on the approval request. |
+| data | string | A copy of the data that was passed in on the approval request. May be omitted if the token contract does not support a method of attaching extra data (will result in reduced ability for FireFly to correlate the inputs and outputs of the transaction). |
 | poolLocator | string | The locator of the pool, as supplied by the output of the pool creation. |
 | poolData | string | The extra data associated with the pool at pool activation. |
 | operator | string | The identity that was approved (or unapproved) for managing tokens. |
