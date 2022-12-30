@@ -16,6 +16,8 @@ Create a new token pool. The exact meaning of this is flexible - it may mean inv
 
 In a multiparty network, this operation will only be performed by one of the parties, and FireFly will broadcast the result to the others.
 
+FireFly will store a "pending" token pool after a successful creation, but will replace it with a "confirmed" token pool after a successful activation (see below).
+
 **Request**
 ```
 {
