@@ -43,7 +43,7 @@ HTTP 200: pool creation was successful, and the pool details are returned in the
 
 _See [Response Types: Token Pool](#token-pool-1)_
 
-HTTP 202: request was accepted, but pool will be created asynchronously, with receipt and pool details reported later on the websocket.
+HTTP 202: request was accepted, but pool will be created asynchronously, with "receipt" and "token-pool" events sent later on the websocket.
 
 _See [Response Types: Async Request](#async-request)_
 
@@ -74,11 +74,11 @@ HTTP 200: pool activation was successful, and the pool details are returned in t
 
 _See [Response Types: Token Pool](#token-pool-1)_
 
-HTTP 202: request was accepted, but pool will be activated asynchronously, with final receipt and pool details reported later on the websocket.
+HTTP 202: request was accepted, but pool will be activated asynchronously, with "receipt" and "token-pool" events sent later on the websocket.
 
 _See [Response Types: Async Request](#async-request)_
 
-HTTP 204: activation was successful - no separate receipt will be delivered, but pool details will be reported later on the websocket.
+HTTP 204: activation was successful - no separate receipt will be delivered, but "token-pool" event will be sent later on the websocket.
 
 _No body_
 
@@ -115,7 +115,7 @@ Mint new tokens.
 
 **Response**
 
-HTTP 202: request was accepted, but mint will occur asynchronously, with final receipt and transfer details reported later on the websocket.
+HTTP 202: request was accepted, but mint will occur asynchronously, with "receipt" and "token-mint" events sent later on the websocket.
 
 _See [Response Types: Async Request](#async-request)_
 
@@ -150,7 +150,7 @@ Burn tokens.
 
 **Response**
 
-HTTP 202: request was accepted, but burn will occur asynchronously, with final receipt and transfer details reported later on the websocket.
+HTTP 202: request was accepted, but burn will occur asynchronously, with "receipt" and "token-burn" events sent later on the websocket.
 
 _See [Response Types: Async Request](#async-request)_
 
@@ -187,7 +187,7 @@ Transfer tokens from one address to another.
 
 **Response**
 
-HTTP 202: request was accepted, but transfer will occur asynchronously, with final receipt and transfer details reported later on the websocket.
+HTTP 202: request was accepted, but transfer will occur asynchronously, with "receipt" and "token-transfer" events sent later on the websocket.
 
 _See [Response Types: Async Request](#async-request)_
 
@@ -220,7 +220,7 @@ Approve another identity to manage tokens.
 
 **Response**
 
-HTTP 202: request was accepted, but approval will occur asynchronously, with final receipt and approval details reported later on the websocket.
+HTTP 202: request was accepted, but approval will occur asynchronously, with "receipt" and "token-approval" events sent later on the websocket.
 
 _See [Response Types: Async Request](#async-request)_
 
@@ -229,12 +229,42 @@ _See [Response Types: Async Request](#async-request)_
 All websocket events are a JSON string of the form:
 ```
 {
+  "id": "event-id",
   "event": "event-name",
   "data": {}
 }
 ```
 
 The `event` name will match one of the names listed below, and the `data` payload will correspond to the linked response object.
+
+All events _except the receipt event_ must be acknowledged by sending an ack of the form:
+```
+{
+  "event": "ack",
+  "data": {
+    "id": "event-id"
+  }
+}
+```
+
+Many messages may also be batched into a single websocket event of the form:
+```
+{
+  "id": "event-id",
+  "event": "batch",
+  "data": {
+    "events": [
+      {
+        "event": "event-name",
+        "data": {}
+      },
+      ...
+    ]
+  }
+}
+```
+
+Batched messages must be acked all at once using the ID of the batch.
 
 ### `receipt`
 
