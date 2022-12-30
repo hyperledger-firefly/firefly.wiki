@@ -12,7 +12,9 @@ This is the minimum set of APIs that must be implemented by a conforming token c
 
 ### `POST /createpool`
 
-Create a new token pool.
+Create a new token pool. The exact meaning of this is flexible - it may mean invoking a contract or contract factory to actually define a new set of tokens via a blockchain transaction, or it may mean indexing a set of tokens that already exists (depending on the options a connector accepts in `config`).
+
+In a multiparty network, this operation will only be performed by one of the parties, and FireFly will broadcast the result to the others.
 
 **Request**
 ```
@@ -49,7 +51,9 @@ _See [Response Types: Async Request](#async-request)_
 
 ### `POST /activatepool`
 
-Activate a token pool to begin receiving events.
+Activate a token pool to begin receiving events. Generally this means the connector will create blockchain event subscriptions to transfer and approval events related to the set of tokens encompassed by this token pool.
+
+In a multiparty network, this step will be performed by every member after a successful token pool broadcast. It therefore also serves the purpose of validating the broadcast info - if the connector does not find a valid pool given the `poolLocator` and `config` information passed in to this call, the pool should not get confirmed.
 
 **Request**
 ```
