@@ -46,7 +46,7 @@ instances:
     contractOptions: {"address": "<custom contract address>"}
 ```
 
-Next, use the [`prep.sh`](https://github.com/hyperledger/firefly-perf-cli/blob/main/scripts/prep.sh) to configure and start your firefly stack for testing. 
+Next, use the included [`prep.sh`](https://github.com/hyperledger/firefly-perf-cli/blob/main/scripts/prep.sh) script to configure and start your firefly stack for testing. 
 
 ```bash
 ./prep.sh -h
