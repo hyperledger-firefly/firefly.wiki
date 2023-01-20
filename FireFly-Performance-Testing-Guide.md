@@ -19,10 +19,11 @@ In the same directory, clone the [FireFly Performance CLI](https://github.com/hy
 # Running tests
 The FireFly Performance CLI is the program we use to benchmark FireFly. It can be configured, through a file named `instances.yml`, to test various parts of the FireFly system at high throughput over an extended period of time. For more information about configuring the CLI, please see the project's [GitHub](https://github.com/hyperledger/firefly-perf-cli).
 
-Here is the default `instances.yml` typically used for testing FireFly
-stackJSONPath: <path to FF CLI stack json>
+Here is the default `instances.yml` typically used for testing FireFly:
 
 ```yaml
+stackJSONPath: <path to FF CLI stack json>
+
 wsConfig:
   wsPath: /ws
   readBufferSize: 16000
