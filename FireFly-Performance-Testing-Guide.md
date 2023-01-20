@@ -45,3 +45,17 @@ instances:
       tokenType: fungible
     contractOptions: {"address": "<custom contract address>"}
 ```
+
+After configuring your CLI, use the [`prep.sh`](https://github.com/hyperledger/firefly-perf-cli/blob/main/scripts/prep.sh) to configure and start your firefly stack for testing. 
+
+```bash
+./prep.sh -h
+Must provide exactly three arguments:
+1. Old stack name to remove
+2. New stack name to create
+3. Stack's blockchain type (ex. geth, besu, fabric, corda)
+ex: ./prep.sh old_stack new_stack geth
+```
+
+An example command would be:  
+`$ ./prep.sh oldstack newstack geth`
