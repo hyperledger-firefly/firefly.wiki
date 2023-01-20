@@ -49,7 +49,7 @@ instances:
 Next, use the included [`prep.sh`](https://github.com/hyperledger/firefly-perf-cli/blob/main/scripts/prep.sh) script to configure and start your firefly stack for testing. 
 
 ```bash
-./prep.sh -h
+$ ./prep.sh -h
 Must provide exactly three arguments:
 1. Old stack name to remove
 2. New stack name to create
