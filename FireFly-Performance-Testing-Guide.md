@@ -131,4 +131,4 @@ FireFly git commit:
 Execute the start command `nohup ./start.sh &> ffperf.log &` to begin running tests.
 
 # Metrics
-FireFly exposes prometheus metrics under the `/metrics` endpoint. For more information about which metrics are currently supported, please see  the [metrics package](https://github.com/hyperledger/firefly/blob/main/internal/metrics/metrics.go)
+FireFly exposes prometheus metrics under the `/metrics` endpoint. For more information about which metrics are currently supported, please refer to the [metrics package](https://github.com/hyperledger/firefly/blob/main/internal/metrics/metrics.go).
